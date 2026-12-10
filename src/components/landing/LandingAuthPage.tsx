@@ -154,12 +154,13 @@ export function LandingAuthPage({
 
     try {
       if (mode === 'signup') {
+        const trimmedName = fullName.trim();
         const { data, error } = await supabase.auth.signUp({
           email: trimmedEmail,
           password,
           options: {
             emailRedirectTo: window.location.origin,
-            data: fullName.trim() ? { full_name: fullName.trim() } : undefined,
+            ...(trimmedName ? { data: { full_name: trimmedName } } : {}),
           },
         });
 
