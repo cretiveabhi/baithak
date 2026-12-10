@@ -1,0 +1,340 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian-deep: #070605;
+  --color-obsidian-smoked: #0B0A09;
+  --color-amber-deep: #B45309;
+  --color-honey-orange: #D97706;
+  --color-lager-gold: #F59E0B;
+  --color-sunlit-yellow: #FACC15;
+  --color-foam-ivory: #FFFBEB;
+  --color-foam-cream: #FEF3C7;
+}
+
+@layer base {
+  html {
+    background-color: #070605;
+    color: #FAF8F5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #070605;
+    color: #FAF8F5;
+    margin: 0;
+    min-height: 100vh;
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile Sculpted Glass Surface with Golden-Amber Specular Edge & Hover Rim */
+.amber-glass-card,
+.cosmic-glass-card {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 235, 0.16),
+    inset 0 -1px 0 rgba(245, 158, 11, 0.1),
+    0 20px 56px rgba(0, 0, 0, 0.62);
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.amber-glass-card::before,
+.cosmic-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 251, 235, 0.55) 0%,
+    rgba(250, 204, 21, 0.52) 45%,
+    rgba(217, 119, 6, 0.58) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.amber-glass-card:hover::before,
+.amber-glass-card:focus-within::before,
+.cosmic-glass-card:hover::before,
+.cosmic-glass-card:focus-within::before {
+  opacity: 1;
+}
+
+.amber-glass-card:hover,
+.amber-glass-card:focus-within,
+.cosmic-glass-card:hover,
+.cosmic-glass-card:focus-within {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 235, 0.24),
+    inset 0 -1px 0 rgba(245, 158, 11, 0.22),
+    0 22px 60px rgba(0, 0, 0, 0.68),
+    0 0 32px rgba(245, 158, 11, 0.14);
+}
+
+/* Luminous rotating golden-amber & ivory specular rim for the Auth Glass Card */
+@keyframes liquid-rim-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.auth-beam-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  padding: 1.5px;
+  background: rgba(255, 251, 235, 0.22);
+  box-shadow:
+    0 30px 96px rgba(0, 0, 0, 0.78),
+    0 0 50px rgba(245, 158, 11, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.auth-beam-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 195%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 42deg,
+    #FFFBEB 78deg,
+    #FACC15 112deg,
+    #D97706 146deg,
+    transparent 174deg,
+    transparent 230deg,
+    #F59E0B 268deg,
+    #FEF3C7 302deg,
+    transparent 338deg,
+    transparent 360deg
+  );
+  animation: liquid-rim-spin 7.5s linear infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-beam-spinner {
+    animation: none;
+  }
+}
+
+/* Subtle warm glass scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 251, 235, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.42);
+}
+
+/* Rich-text TipTap + Yjs Collaborative Editor Canvas */
+.baithak-tiptap {
+  min-height: 400px;
+  color: #f5f5f4;
+  font-size: 15.5px;
+  line-height: 1.78;
+  outline: none;
+  word-break: break-word;
+}
+
+.baithak-tiptap > * + * {
+  margin-top: 0.75em;
+}
+
+.baithak-tiptap h1 {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-top: 1.35em;
+  margin-bottom: 0.35em;
+}
+
+.baithak-tiptap h2 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: #fffbeb;
+  margin-top: 1.2em;
+  margin-bottom: 0.3em;
+}
+
+.baithak-tiptap h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #fef3c7;
+  margin-top: 1em;
+}
+
+.baithak-tiptap p {
+  color: #e7e5e4;
+}
+
+.baithak-tiptap strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.baithak-tiptap em {
+  font-style: italic;
+  color: #fef3c7;
+}
+
+.baithak-tiptap ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.baithak-tiptap ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.baithak-tiptap li {
+  margin: 0.25rem 0;
+  color: #e7e5e4;
+}
+
+.baithak-tiptap li::marker {
+  color: #f59e0b;
+}
+
+.baithak-tiptap blockquote {
+  border-left: 2px solid rgba(245, 158, 11, 0.55);
+  padding-left: 1rem;
+  color: #d6d3d1;
+  font-style: italic;
+}
+
+.baithak-tiptap code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: #fde68a;
+  background: rgba(255, 251, 235, 0.08);
+  border: 1px solid rgba(255, 251, 235, 0.14);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.38rem;
+}
+
+.baithak-tiptap pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #fef3c7;
+  background: rgba(7, 6, 5, 0.82);
+  border: 1px solid rgba(255, 251, 235, 0.16);
+  border-radius: 0.875rem;
+  padding: 0.95rem 1.15rem;
+  overflow-x: auto;
+}
+
+.baithak-tiptap pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.baithak-tiptap hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin: 1.5rem 0;
+}
+
+.baithak-tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #57534e;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Live Multiplayer Remote Cursor Carets & Selection Highlights */
+.baithak-remote-selection {
+  border-radius: 3px;
+  padding: 1px 0;
+}
+
+.baithak-remote-caret {
+  position: relative;
+  display: inline-block;
+  border-left: 2px solid #f59e0b;
+  margin-left: -1px;
+  margin-right: -1px;
+  height: 1.25em;
+  vertical-align: text-bottom;
+  pointer-events: none;
+  user-select: none;
+  z-index: 20;
+}
+
+.baithak-remote-caret-dot {
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.baithak-remote-caret-label {
+  position: absolute;
+  top: -1.65em;
+  left: -2px;
+  padding: 1.5px 6px;
+  border-radius: 6px 6px 6px 2px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #070605;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  user-select: none;
+}
+
+

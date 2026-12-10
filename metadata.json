@@ -1,0 +1,8 @@
+{
+  "name": "बैTHAK",
+  "description": "Ideas का Naya Adda — Real-time collaborative workspace for teams to organize workspaces, invite collaborators, and author structured documents together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
